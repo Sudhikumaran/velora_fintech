@@ -22,8 +22,16 @@ export const PREMIUM_FEATURES = [
   'CA monthly CSV',
 ];
 
+const OWNER_EMAILS = ['sudhikumaran2005@gmail.com'];
+
+export function isOwner(user) {
+  const email = String(user?.email || '').trim().toLowerCase();
+  return OWNER_EMAILS.includes(email);
+}
+
 export function isUserPremium(user) {
   if (!user) return false;
+  if (isOwner(user)) return true;
   if (user.isPremium === true && (!user.planExpiresAt || new Date(user.planExpiresAt).getTime() > Date.now())) {
     return true;
   }

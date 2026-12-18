@@ -1,8 +1,19 @@
 export const FREE_BUDGET_LIMIT = 3;
 export const TRIAL_DAYS = 7;
 
+const OWNER_EMAILS = (process.env.OWNER_EMAILS || 'sudhikumaran2005@gmail.com')
+  .split(',')
+  .map((email) => email.trim().toLowerCase())
+  .filter(Boolean);
+
+export function isOwner(user) {
+  const email = String(user?.email || '').trim().toLowerCase();
+  return Boolean(email) && OWNER_EMAILS.includes(email);
+}
+
 export function isUserPremium(user) {
   if (!user) return false;
+  if (isOwner(user)) return true;
   if (user.plan !== 'premium') return false;
   if (!user.planExpiresAt) return true;
   return new Date(user.planExpiresAt).getTime() > Date.now();

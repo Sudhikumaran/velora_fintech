@@ -109,7 +109,7 @@ export const useIncomePlanStore = create((set, get) => ({
       toast.success(data.message || 'Updated');
       return data.data;
     } catch (error) {
-      toast.error('Failed to update status');
+      toast.error(error.response?.data?.message || 'Failed to update status');
       return null;
     }
   },
